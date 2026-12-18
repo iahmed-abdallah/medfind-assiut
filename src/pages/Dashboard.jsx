@@ -110,13 +110,13 @@ export default function Dashboard() {
 
   const handleStatusChange = (medId, newStatus) => {
     updateMedicineStatus(medId, activePharmacy.id, newStatus);
-    showToast("تم تحديث حالة التوافر بنجاح (بيانات المنصة).");
+    showToast("تم تحديث حالة التوافر بنجاح .");
   };
 
   const handleConfirmDelete = () => {
     if (!deleteTarget) return;
     deleteMedicineFromPharmacy(deleteTarget.id, activePharmacy.id);
-    showToast(`تم حذف دواء ${deleteTarget.name} من القائمة الالنشطة.`, "info");
+    showToast(`تم حذف دواء ${deleteTarget.name} من القائمة الحالية.`, "info");
     setDeleteTarget(null);
   };
 
@@ -162,7 +162,7 @@ export default function Dashboard() {
         <div className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4">
           <div className="bg-white rounded-2xl max-w-sm w-full p-6 space-y-4 shadow-xl border border-slate-200">
             <h3 className="text-lg font-bold text-[#0B3455]">
-              تأكيد حذف دواء نشط
+              تأكيد حذف دواء مسجل
             </h3>
             <p className="text-sm text-[#2B4C65]">
               هل أنت متأكد من حذف <strong>{deleteTarget.name}</strong> من قائمة{" "}
@@ -238,11 +238,11 @@ export default function Dashboard() {
 
         {/* المحتوى الرئيسي */}
         <div className="lg:col-span-3 space-y-6">
-          {/* تنبيه البيانات الالنشطة */}
+          {/* تنبيه البيانات الحالية */}
           <div className="flex items-start gap-2.5 bg-amber-50 border border-amber-200 text-amber-800 rounded-xl p-3.5 text-xs">
             <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
             <span>
-              لوحة التحكم النشطة: جميع التعديلات والإضافات وحالات التوافر تتم محلياً في المتصفح (State / بيانات المنصة) دون قاعدة بيانات.
+              لوحة التحكم: جميع التعديلات والإضافات وحالات التوافر تتم محلياً في المتصفح (البيانات المحلية) دون قاعدة بيانات.
             </span>
           </div>
 
@@ -254,7 +254,7 @@ export default function Dashboard() {
                   مرحباً، {activePharmacy?.name}
                 </h1>
                 <p className="text-sm text-[#2B4C65] mt-1">
-                  ملخص سريع لحالة الأدوية الالنشطة وآخر النشاطات.
+                  ملخص سريع لحالة الأدوية الحالية وآخر النشاطات.
                 </p>
               </div>
 
@@ -337,7 +337,7 @@ export default function Dashboard() {
                       : "إدارة أدوية الصيدلية"}
                   </h2>
                   <p className="text-xs text-[#2B4C65] mt-0.5">
-                    عدّل حالة التوافر مباشرة أو احذف أي دواء نشط.
+                    عدّل حالة التوافر مباشرة أو احذف أي دواء مسجل.
                   </p>
                 </div>
 
@@ -419,7 +419,7 @@ export default function Dashboard() {
                               type="button"
                               onClick={() => setDeleteTarget(item)}
                               className="p-2 rounded-lg text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer"
-                              title="حذف دواء نشط"
+                              title="حذف دواء مسجل"
                             >
                               <Trash2 className="w-4 h-4" />
                             </button>
@@ -441,7 +441,7 @@ export default function Dashboard() {
             >
               <div>
                 <h2 className="text-lg font-bold text-[#0B3455]">
-                  إضافة دواء نشط جديد
+                  إضافة دواء مسجل جديد
                 </h2>
                 <p className="text-xs text-[#2B4C65] mt-0.5">
                   سيُضاف الدواء إلى قائمة {activePharmacy?.name} ويظهر مباشرة في صفحة البحث.
@@ -509,7 +509,7 @@ export default function Dashboard() {
                 </div>
                 <div>
                   <label className="block text-xs font-semibold text-[#0B3455] mb-1">
-                    حالة التوافر الالنشطة
+                    حالة التوافر الحالية
                   </label>
                   <select
                     value={newMedForm.status}
@@ -529,7 +529,7 @@ export default function Dashboard() {
                 type="submit"
                 className="bg-[#0E7C7B] hover:bg-[#0A5F5E] text-white text-sm font-semibold px-6 py-2.5 rounded-xl transition-colors cursor-pointer"
               >
-                حفظ الدواء النشط
+                حفظ الدواء
               </button>
             </form>
           )}
@@ -538,7 +538,7 @@ export default function Dashboard() {
           {activeTab === "profile" && activePharmacy && (
             <div className="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-xs space-y-4">
               <h2 className="text-lg font-bold text-[#0B3455]">
-                بيانات الصيدلية (عرض نشط)
+                بيانات الصيدلية (بيانات الصيدلية)
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm text-[#2B4C65]">
                 <div className="p-4 rounded-xl bg-slate-50">

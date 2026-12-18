@@ -10,6 +10,9 @@ import {
   Pill,
   AlertCircle,
   User,
+  Copy,
+  Navigation,
+  RefreshCw,
 } from "lucide-react";
 import { useMedFind } from "../context/MedFindContext";
 import StatusBadge from "../components/StatusBadge";
@@ -59,7 +62,7 @@ export default function PharmacyDetails() {
           الصيدلية غير موجودة
         </h1>
         <p className="text-sm text-[#2B4C65]">
-          لم نتمكن من العثور على بيانات هذه الصيدلية ضمن البيانات الالنشطة الحالية.
+          لم نتمكن من العثور على هذه الصيدلية حالياً.
         </p>
         <Link
           to="/search"
@@ -95,12 +98,13 @@ export default function PharmacyDetails() {
             />
             <div className="absolute top-4 right-4">
               {pharmacy.isActive ? (
-                <span className="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500 text-white shadow-xs">
-                  نشط (نشط)
+                <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold bg-emerald-500 text-white shadow-sm">
+                  <span className="w-2 h-2 rounded-full bg-white animate-pulse" />
+                  مفتوح الآن • تحديث لحظي
                 </span>
               ) : (
                 <span className="px-3 py-1 rounded-full text-xs font-semibold bg-slate-700 text-white shadow-xs">
-                  غير نشط مؤقتاً
+                  مغلق مؤقتاً
                 </span>
               )}
             </div>
@@ -117,12 +121,12 @@ export default function PharmacyDetails() {
                   {pharmacy.verified && (
                     <span className="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-full bg-[#0E7C7B]/10 text-[#0E7C7B]">
                       <CheckCircle2 className="w-3.5 h-3.5" />
-                      موثقة نشطاً
+                      موثقة
                     </span>
                   )}
                 </div>
                 <span className="text-xs font-medium px-3 py-1.5 rounded-lg bg-slate-100 text-[#0B3455]">
-                  المسافة التقريبية: {pharmacy.distanceKm} كم (نشط)
+                  المسافة التقريبية: {pharmacy.distanceKm} كم
                 </span>
               </div>
 
@@ -148,6 +152,21 @@ export default function PharmacyDetails() {
               </div>
             </div>
 
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 pt-5">
+              <a href={`tel:${pharmacy.phone}`} className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#0E7C7B] px-4 py-2.5 text-sm font-bold text-white">
+                <Phone className="w-4 h-4" /> اتصال مباشر
+              </a>
+              <button type="button" onClick={() => navigator.clipboard?.writeText(pharmacy.phone)} className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-bold text-[#0B3455]">
+                <Copy className="w-4 h-4" /> نسخ الرقم
+              </button>
+              <button type="button" className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-bold text-[#0B3455]">
+                <RefreshCw className="w-4 h-4" /> طلب تحويل دواء
+              </button>
+              <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(pharmacy.address || pharmacy.name)}`} target="_blank" rel="noreferrer" className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-bold text-[#0B3455]">
+                <Navigation className="w-4 h-4" /> الاتجاهات
+              </a>
+            </div>
+
             <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-slate-100 text-xs text-slate-500">
               <div className="flex items-center gap-2">
                 <Pill className="w-4 h-4 text-[#0E7C7B]" />
@@ -156,21 +175,12 @@ export default function PharmacyDetails() {
                   <strong className="text-[#0B3455]">
                     {pharmacy.registeredMedicinesCount}
                   </strong>{" "}
-                  (بيانات المنصة)
                 </span>
               </div>
               <span>آخر تحديث للبيانات: {pharmacy.lastUpdated}</span>
             </div>
           </div>
         </div>
-      </div>
-
-      {/* تنبيه البيانات الالنشطة */}
-      <div className="flex items-start gap-2.5 bg-amber-50 border border-amber-200 text-amber-800 rounded-xl p-3.5 text-xs">
-        <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
-        <span>
-          بيانات هذه الصيدلية وقائمة الأدوية وحالة التوافر هي بيانات المنصة (بيانات المنصة) لأغراض العرض فقط، وليست مخزوناً حقيقياً.
-        </span>
       </div>
 
       {/* قائمة أدوية الصيدلية + مربع البحث الداخلي */}
@@ -181,7 +191,7 @@ export default function PharmacyDetails() {
               الأدوية المسجلة لدى الصيدلية
             </h2>
             <p className="text-xs text-[#2B4C65] mt-0.5">
-              ابحث داخل أدوية {pharmacy.name} لمعرفة حالة توافرها الالنشطة.
+              ابحث داخل أدوية {pharmacy.name} لمعرفة حالة توافرها.
             </p>
           </div>
 

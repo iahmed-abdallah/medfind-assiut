@@ -148,7 +148,7 @@ export default function RegisterPharmacy() {
       <div className="flex items-start gap-2.5 bg-amber-50 border border-amber-200 text-amber-800 rounded-xl p-3.5 text-xs">
         <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
         <span>
-          سيتم حفظ الصيدلية في قاعدة بيانات المنصة عند اتصال الخادم.
+          سيتم حفظ الصيدلية في قاعدة معلومات المنصة عند اتصال الخادم.
         </span>
       </div>
 
@@ -344,7 +344,7 @@ export default function RegisterPharmacy() {
               className="mt-0.5 rounded border-slate-300 text-[#0E7C7B] focus:ring-[#0E7C7B]"
             />
             <span>
-              أوافق على الشروط والأحكام وأقر بأن هذه البيانات تُستخدم لأغراض العرض النشط فقط.
+              أوافق على الشروط والأحكام وأقر بأن هذه البيانات تُستخدم لالاستخدام على المنصة.
             </span>
           </label>
           {errors.acceptedTerms && (

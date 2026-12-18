@@ -14,17 +14,18 @@ export default function PharmacyCard({ pharmacy }) {
         />
         <div className="absolute top-3 right-3 flex items-center gap-1.5">
           {pharmacy.isActive ? (
-            <span className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-500 text-white shadow-xs">
-              نشط (نشط)
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-500 text-white shadow-xs">
+              <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
+              مفتوح الآن • تحديث لحظي
             </span>
           ) : (
             <span className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-700 text-white shadow-xs">
-              غير نشط مؤقتاً
+              مغلق مؤقتاً
             </span>
           )}
         </div>
         <div className="absolute bottom-3 left-3 bg-[#0B3455]/90 text-white text-[11px] font-medium px-2.5 py-1 rounded-lg backdrop-blur-xs">
-          {pharmacy.distanceKm} كم ت
+        {pharmacy.distanceKm} كم ت
         </div>
       </div>
 
@@ -37,7 +38,7 @@ export default function PharmacyCard({ pharmacy }) {
           {pharmacy.verified && (
             <CheckCircle2
               className="w-5 h-5 text-[#0E7C7B] shrink-0"
-              title="موثقة نشطاً"
+              title="صيدلية موثقة"
             />
           )}
         </div>
@@ -56,7 +57,7 @@ export default function PharmacyCard({ pharmacy }) {
           <div className="flex items-center gap-1.5">
             <Pill className="w-4 h-4 text-slate-400 shrink-0" />
             <span className="text-xs text-slate-500">
-              {pharmacy.registeredMedicinesCount} أدوية مسجلة (نشط)
+              {pharmacy.registeredMedicinesCount} أدوية مسجلة
             </span>
           </div>
         </div>

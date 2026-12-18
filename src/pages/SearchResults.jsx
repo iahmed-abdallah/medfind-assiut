@@ -155,17 +155,17 @@ export default function SearchResults() {
             onChange={(e) => setSortBy(e.target.value)}
             className="text-xs font-medium bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-[#0B3455] focus:outline-none focus:border-[#0E7C7B]"
           >
-            <option value="closest">الترتيب: الأقرب (نشط)</option>
+            <option value="closest">الترتيب: الأقرب</option>
             <option value="latest">الترتيب: آخر تحديث</option>
           </select>
         </div>
       </div>
 
-      {/* تنبيه البيانات الالنشطة */}
+      {/* تنبيه البيانات الحالية */}
       <div className="flex items-start gap-2.5 bg-amber-50 border border-amber-200 text-amber-800 rounded-xl p-3.5 text-xs">
         <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
         <span>
-          جميع نتائج البحث والمسافات وحالات التوافر وأرقام الهواتف هي بيانات المنصة (بيانات المنصة) لأغراض العرض فقط، وليست مخزوناً حقيقياً.
+          جميع نتائج البحث والمسافات وحالات التوافر وأرقام الهواتف هي معلومات المنصة  لأغراض العرض فقط، ولا تمثل معلومات مخزون مؤكدة.
         </span>
       </div>
 
@@ -180,7 +180,7 @@ export default function SearchResults() {
               ابدأ بالبحث عن اسم الدواء
             </h2>
             <p className="text-sm text-[#2B4C65]">
-              اكتب اسم الدواء في مربع البحث بالأعلى أو اختر أحد أسماء العرض الالنشطة:
+              اكتب اسم الدواء في مربع البحث بالأعلى أو اختر أحد أسماء العرض الحالية:
             </p>
           </div>
           <div className="flex flex-wrap items-center justify-center gap-2 pt-2">
@@ -210,7 +210,7 @@ export default function SearchResults() {
               لا توجد نتائج مطابقة لـ "{activeQuery}"
             </h2>
             <p className="text-sm text-[#2B4C65]">
-              تأكد من كتابة الاسم بشكل صحيح، أو جرّب البحث عن أحد الأسماء الالنشطة التالية (ليست بدائل علاجية):
+              تأكد من كتابة الاسم بشكل صحيح، أو جرّب البحث عن أحد الأسماء الحالية التالية (ليست بدائل علاجية):
             </p>
           </div>
           <div className="flex flex-wrap items-center justify-center gap-2">
@@ -239,7 +239,7 @@ export default function SearchResults() {
                 </h1>
               </div>
               <p className="text-xs text-[#2B4C65]">
-                إجمالي السجلات الالنشطة المطابقة: <strong>{resultEntries.length}</strong>{" "}
+                إجمالي السجلات الحالية المطابقة: <strong>{resultEntries.length}</strong>{" "}
                 — متوفر في: <strong>{availableCount}</strong> صيدلية.
               </p>
             </div>
@@ -258,7 +258,7 @@ export default function SearchResults() {
             ) : (
               <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-rose-50 text-rose-700 text-xs font-semibold border border-rose-200 w-fit">
                 <XCircle className="w-4 h-4" />
-                غير متوفر في النتائج الالنشطة الحالية
+                غير متوفر في النتائج الحالية الحالية
               </span>
             )}
           </div>
@@ -301,7 +301,7 @@ export default function SearchResults() {
                       <span>آخر تحديث: {lastUpdated}</span>
                     </div>
                     <div className="col-span-2 text-slate-500">
-                      المسافة التقريبية: <strong>{pharmacy.distanceKm} كم</strong> (نشط)
+                      المسافة التقريبية: <strong>{pharmacy.distanceKm} كم</strong>
                     </div>
                   </div>
 
@@ -317,11 +317,11 @@ export default function SearchResults() {
                     <button
                       type="button"
                       disabled
-                      title="الاتصال معطل لأن بيانات التواصل النشطة"
+                      title="الاتصال معطل لأن بيانات التواصل المتاحة"
                       className="inline-flex items-center justify-center gap-1.5 bg-slate-100 text-slate-400 text-xs font-medium py-2.5 px-3 rounded-xl cursor-not-allowed border border-slate-200"
                     >
                       <PhoneOff className="w-3.5 h-3.5" />
-                      <span>اتصال نشط</span>
+                      <span>اتصال بالصيدلية</span>
                     </button>
                   </div>
                 </div>

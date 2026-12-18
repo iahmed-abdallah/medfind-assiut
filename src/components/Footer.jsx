@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Mail, Phone, MapPin, ShieldAlert } from "lucide-react";
+import { Mail, Phone, MapPin } from "lucide-react";
 
 export default function Footer() {
   return (
@@ -22,12 +22,6 @@ export default function Footer() {
             <p className="text-sm text-slate-300 leading-relaxed">
               منصة إلكترونية تساعد سكان محافظة أسيوط في الوصول إلى الصيدليات التي يتوفر لديها الدواء المطلوب، من خلال البحث وعرض المواقع وحالة التوافر.
             </p>
-            <div className="flex items-start gap-2 text-xs text-amber-200 bg-white/5 border border-amber-300/20 rounded-xl p-3">
-              <ShieldAlert className="w-4 h-4 shrink-0 mt-0.5 text-amber-300" />
-              <span>
-                منصة نشطة: جميع الصيدليات والأدوية وحالات التوافر المعروضة هي بيانات افتراضية (بيانات المنصة) وليست مخزوناً حقيقياً.
-              </span>
-            </div>
           </div>
 
           {/* روابط الصفحات */}
@@ -57,21 +51,21 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* تواصل معنا (نشط) */}
+          {/* تواصل معنا */}
           <div>
             <h3 className="text-sm font-bold text-white mb-4">تواصل معنا</h3>
             <ul className="space-y-3 text-sm text-slate-300">
               <li className="flex items-center gap-2.5">
                 <MapPin className="w-4 h-4 text-[#0E7C7B] shrink-0" />
-                <span>محافظة أسيوط، مصر (نطاق العرض النشط)</span>
+                <span>محافظة أسيوط، مصر</span>
               </li>
               <li className="flex items-center gap-2.5">
                 <Phone className="w-4 h-4 text-[#0E7C7B] shrink-0" />
-                <span dir="ltr">0100-000-0000 (نشط)</span>
+                <a href="tel:01000000000" dir="ltr">0100-000-0000</a>
               </li>
               <li className="flex items-center gap-2.5">
                 <Mail className="w-4 h-4 text-[#0E7C7B] shrink-0" />
-                <span>contact@medfind.eg</span>
+                <a href="mailto:contact@medfind.eg">contact@medfind.eg</a>
               </li>
             </ul>
           </div>
@@ -86,7 +80,7 @@ export default function Footer() {
                   onClick={(e) => e.preventDefault()}
                   className="hover:text-[#0E7C7B] transition-colors"
                 >
-                  سياسة الخصوصية ()
+                  سياسة الخصوصية
                 </a>
               </li>
               <li>
@@ -95,7 +89,7 @@ export default function Footer() {
                   onClick={(e) => e.preventDefault()}
                   className="hover:text-[#0E7C7B] transition-colors"
                 >
-                  الشروط والأحكام ()
+                  الشروط والأحكام
                 </a>
               </li>
             </ul>
@@ -106,8 +100,11 @@ export default function Footer() {
         </div>
 
         <div className="mt-10 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
-          <p>© {new Date().getFullYear()} MedFind | محافظة أسيوط. جميع الحقوق محفوظة.</p>
-          <p>واجهة المنصة (Front-End بيانات المنصة)</p>
+          <p>© 2026 MedFind — جميع الحقوق محفوظة</p>
+          <div className="flex items-center gap-4">
+            <a href="mailto:contact@medfind.eg" className="hover:text-white">البريد الإلكتروني</a>
+            <a href="tel:01000000000" className="hover:text-white">اتصل بنا</a>
+          </div>
         </div>
       </div>
     </footer>

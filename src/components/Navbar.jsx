@@ -41,9 +41,6 @@ export default function Navbar() {
                   <span className="text-[#0B3455]">Med</span>
                   <span className="text-[#0E7C7B]">Find</span>
                 </span>
-                <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200">
-                  نشط
-                </span>
               </div>
               <span className="text-xs text-[#2B4C65]">محافظة أسيوط</span>
             </div>

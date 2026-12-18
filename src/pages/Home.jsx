@@ -42,7 +42,7 @@ export default function Home() {
     {
       num: "2",
       title: "استعرض الصيدليات المتوفر لديها",
-      desc: "شاهد الصيدليات القريبة، حالة توافر الدواء الالنشطة، ووقت آخر تحديث.",
+      desc: "شاهد الصيدليات القريبة، حالة توافر الدواء الحالية، ووقت آخر تحديث.",
       Icon: MapPin,
     },
     {
@@ -89,7 +89,7 @@ export default function Home() {
           <div className="max-w-3xl mx-auto text-center space-y-6">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0E7C7B]/10 text-[#0E7C7B] text-xs font-semibold border border-[#0E7C7B]/20">
               <Sparkles className="w-3.5 h-3.5" />
-              <span>منصة MedFind الالنشطة - محافظة أسيوط</span>
+              <span>منصة MedFind الحالية - محافظة أسيوط</span>
             </div>
 
             <h1 className="text-3xl sm:text-5xl font-bold text-[#0B3455] leading-tight">
@@ -228,7 +228,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 4. قسم الصيدليات الالنشطة */}
+      {/* 4. قسم الصيدليات الحالية */}
       <section
         id="pharmacies-section"
         className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 scroll-mt-20"
@@ -236,10 +236,10 @@ export default function Home() {
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
           <div>
             <h2 className="text-2xl sm:text-3xl font-bold text-[#0B3455] mb-2">
-              صيدليات النشطة في أسيوط
+              صيدليات المتاحة في أسيوط
             </h2>
             <p className="text-sm text-[#2B4C65]">
-              نماذج عرض افتراضية (بيانات المنصة) لاختبار البحث وتصفح الصيدليات.
+              مجموعة صيدليات  لاختبار البحث وتصفح الصيدليات.
             </p>
           </div>
           <Link
@@ -258,21 +258,21 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 5. إحصائيات العرض الالنشطة */}
+      {/* 5. إحصائيات العرض الحالية */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="bg-[#0B3455] rounded-3xl p-8 sm:p-10 text-white">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
             <div>
               <h2 className="text-2xl font-bold mb-1">
-                نظرة على بيانات العرض الالنشطة
+                نظرة على بيانات العرض الحالية
               </h2>
               <p className="text-sm text-slate-300">
-                هذه الأرقام النشطة لأغراض اختبار الواجهة وليست إحصائيات سوق حقيقية.
+                هذه الأرقام المتاحة لأغراض اختبار الواجهة وليست إحصائيات سوق حقيقية.
               </p>
             </div>
             <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-400/15 text-amber-200 text-xs font-medium border border-amber-300/30 w-fit">
               <ShieldAlert className="w-4 h-4" />
-              بيانات المنصة
+              معلومات المنصة
             </span>
           </div>
 
